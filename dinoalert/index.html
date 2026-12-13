@@ -1425,7 +1425,8 @@ function initShare() {
 }
 
 // ── ENGAGEMENT TRACKING ──
-(function () {
+// Started only after the asteroid list is rendered; before that the share block sits near the top.
+function observeShareSection() {
   let sentShareView = false;
   const box = document.querySelector('.share-section');
   if ('IntersectionObserver' in window && box) {
@@ -1437,7 +1438,7 @@ function initShare() {
       }
     }, { threshold: 0.5 }).observe(box);
   }
-})();
+}
 
 // ── START ──
 initShare();
@@ -1451,6 +1452,8 @@ init().then(() => {
   } else {
     track('asteroids_error');
   }
+  // Wait for the list to be laid out before watching the share block
+  requestAnimationFrame(() => setTimeout(observeShareSection, 500));
 });
 </script>
 </body>

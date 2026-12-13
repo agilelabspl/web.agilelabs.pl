@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="DinoAlert">
 <meta property="og:image" content="https://agilelabs.pl/dinoalert/img/dinos-phone.jpg">
 <meta property="og:image:width" content="960">
-<meta property="og:image:height" content="640">
+<meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Three dinosaurs checking an asteroid tracker on a phone while a comet flies overhead">
 
 <!-- Twitter Card -->
@@ -694,23 +694,19 @@ body {
   min-height: 1.1em;
 }
 
-/* ── Corner art: dinos checking DinoAlert ── */
+/* ── Corner art: dinos checking DinoAlert (transparent PNG/WebP) ── */
 .corner-dinos {
   position: fixed;
   right: 0;
   bottom: 0;
-  width: min(30vw, 440px);
+  width: min(32vw, 480px);
   z-index: 5;
   pointer-events: none;
   opacity: 0;
   transition: opacity 1.2s ease;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 22%, #000 48%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, #000 45%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 22%, #000 48%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 22%, #000 45%);
-          mask-composite: intersect;
 }
 
-.corner-dinos.visible { opacity: 0.95; }
+.corner-dinos.visible { opacity: 1; }
 
 .corner-dinos img { display: block; width: 100%; height: auto; }
 
@@ -720,13 +716,9 @@ body {
     width: 100%;
     max-width: 560px;
     margin: 0 auto;
-    opacity: 0.9;
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-    -webkit-mask-composite: source-over;
-            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-            mask-composite: add;
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
   }
-  .corner-dinos.visible { opacity: 0.9; }
 }
 
 /* ── Footer ── */
@@ -856,7 +848,7 @@ body {
 <div class="corner-dinos" id="corner-dinos" aria-hidden="true">
   <picture>
     <source srcset="img/dinos-phone.webp" type="image/webp">
-    <img src="img/dinos-phone.jpg" alt="" width="960" height="640" loading="lazy" onload="this.closest('.corner-dinos').classList.add('visible')">
+    <img src="img/dinos-phone.png" alt="" width="960" height="512" loading="lazy" onload="this.closest('.corner-dinos').classList.add('visible')">
   </picture>
 </div>
 
